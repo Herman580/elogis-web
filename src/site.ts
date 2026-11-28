@@ -8,5 +8,5 @@ export const SITE = {
   email: 'herman.gothe@elogis.cl',
   // Clave pública de Web3Forms (no es secreta). Mientras esté vacía,
   // el formulario se reemplaza por un botón que abre el correo.
-  web3formsKey: '',
+  web3formsKey: '28cb225e-1b06-403e-b5dd-25d5d5011c1d',
 };
