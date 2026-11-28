@@ -1,0 +1,91 @@
+---
+import { SITE } from '../site';
+const key = SITE.web3formsKey;
+---
+{key ? (
+  <form class="formulario" action="https://api.web3forms.com/submit" method="POST" data-formulario>
+    <input type="hidden" name="access_key" value={key} />
+    <input type="hidden" name="subject" value="Nuevo mensaje desde elogis.cl" />
+    <input type="hidden" name="from_name" value="Sitio web elogis.cl" />
+    <input type="hidden" name="redirect" value="https://elogis.cl/gracias/" />
+    <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <div class="campos">
+      <label>
+        <span>Nombre</span>
+        <input type="text" name="name" required autocomplete="name" />
+      </label>
+      <label>
+        <span>Empresa <em>(opcional)</em></span>
+        <input type="text" name="empresa" autocomplete="organization" />
+      </label>
+      <label class="ancho-completo">
+        <span>Correo electrónico</span>
+        <input type="email" name="email" required autocomplete="email" />
+      </label>
+      <label class="ancho-completo">
+        <span>Mensaje</span>
+        <textarea name="message" rows="5" required></textarea>
+      </label>
+    </div>
+    <button type="submit" class="boton boton--claro">Enviar mensaje</button>
+    <p class="estado" role="status" aria-live="polite"></p>
+  </form>
+) : (
+  <a class="boton boton--claro" href={`mailto:${SITE.email}?subject=Consulta%20desde%20elogis.cl`}>Enviar un mensaje</a>
+)}
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-formulario]');
+  if (form) {
+    const estado = form.querySelector<HTMLElement>('.estado')!;
+    const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      boton.disabled = true;
+      estado.textContent = 'Enviando…';
+      try {
+        const data = Object.fromEntries(new FormData(form));
+        delete (data as Record<string, unknown>).redirect;
+        const r = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const res = await r.json();
+        if (res.success) {
+          form.reset();
+          estado.textContent = 'Gracias. Su mensaje fue enviado; le responderemos a la brevedad.';
+        } else {
+          throw new Error(res.message);
+        }
+      } catch {
+        estado.textContent = 'No fue posible enviar el mensaje. Por favor, escríbanos directamente a herman.gothe@elogis.cl.';
+      } finally {
+        boton.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .formulario { max-width: 640px; }
+  .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.4rem; }
+  .ancho-completo { grid-column: 1 / -1; }
+  label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.92rem; color: rgba(255, 255, 255, 0.85); }
+  em { font-style: normal; color: rgba(255, 255, 255, 0.55); }
+  input, textarea {
+    font: inherit;
+    font-size: 1rem;
+    color: var(--texto);
+    background: var(--blanco);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 0.7rem 0.85rem;
+    width: 100%;
+  }
+  input:focus, textarea:focus { outline: 2px solid #8fb3d9; outline-offset: 1px; }
+  textarea { resize: vertical; }
+  .estado { margin-top: 1rem; min-height: 1.5em; color: var(--blanco); }
+  @media (max-width: 560px) { .campos { grid-template-columns: 1fr; } }
+</style>

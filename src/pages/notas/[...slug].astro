@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatoFecha, notasPublicadas } from '../../utils';
+
+export async function getStaticPaths() {
+  const notas = await notasPublicadas();
+  return notas.map((nota) => ({ params: { slug: nota.id }, props: { nota } }));
+}
+
+const { nota } = Astro.props;
+const { Content } = await render(nota);
+---
+<Base title={nota.data.title} description={nota.data.description} type="article">
+  <article class="seccion">
+    <div class="contenedor">
+      <p class="volver"><a href="/notas/">← Todas las notas</a></p>
+      <p class="meta">{nota.data.categoria} · <time datetime={nota.data.date.toISOString()}>{formatoFecha(nota.data.date)}</time></p>
+      <h1>{nota.data.title}</h1>
+      <div class="prosa"><Content /></div>
+      <div class="cierre">
+        <p>¿Le interesa conversar sobre cómo aplicar estas ideas en sus operaciones?</p>
+        <a href="/#contacto" class="boton">Contáctenos</a>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .volver { font-size: 0.95rem; margin-bottom: 1.5rem; }
+  .volver a { text-decoration: none; }
+  .meta { color: var(--gris); font-size: 0.9rem; margin-bottom: 0.5rem; }
+  h1 { max-width: 24em; margin-bottom: 1.5rem; }
+  .cierre { margin-top: 3rem; padding: 1.75rem; background: var(--gris-claro); border-radius: 8px; max-width: 72ch; }
+</style>

@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatoFecha } from '../utils';
+interface Props { nota: CollectionEntry<'notas'> }
+const { nota } = Astro.props;
+---
+<article class="tarjeta">
+  <p class="meta">{nota.data.categoria} · <time datetime={nota.data.date.toISOString()}>{formatoFecha(nota.data.date)}</time></p>
+  <h3><a href={`/notas/${nota.id}/`}>{nota.data.title}</a></h3>
+  <p>{nota.data.description}</p>
+</article>
+
+<style>
+  .tarjeta {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .meta { font-size: 0.85rem; color: var(--gris); margin-bottom: 0.5rem; }
+  h3 { margin-bottom: 0.5rem; }
+  h3 a { color: var(--azul); text-decoration: none; }
+  h3 a:hover { text-decoration: underline; }
+  p:last-child { margin-bottom: 0; color: var(--texto); }
+</style>

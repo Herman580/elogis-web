@@ -1,0 +1,164 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import NotaCard from '../components/NotaCard.astro';
+import { notasPublicadas } from '../utils';
+import { SITE } from '../site';
+import warehouse from '../assets/warehouse.png';
+import herman from '../assets/herman.jpeg';
+
+const recientes = (await notasPublicadas()).slice(0, 3);
+const sectores = ['Portuario', 'Agrícola-exportador', 'Retail', 'Industrias B2B'];
+---
+<Base>
+  <!-- ===== Portada ===== -->
+  <section class="hero">
+    <div class="contenedor hero__grid">
+      <div class="hero__texto">
+        <span class="etiqueta etiqueta--clara">Consultoría en IA y Logística</span>
+        <h1>Inteligencia Artificial aplicada a Logística, Cadena de Abastecimiento y Operaciones.</h1>
+        <p>Soluciones prácticas que generan valor económico tangible: resultados que se miden, se entienden y se sostienen en el tiempo.</p>
+        <div class="hero__acciones">
+          <a href="#contacto" class="boton boton--claro">Contáctenos</a>
+          <a href="/notas/" class="enlace-claro">Leer las notas →</a>
+        </div>
+      </div>
+      <div class="hero__imagen">
+        <Image src={warehouse} alt="Centro de distribución con flujos de datos sobre las estanterías" widths={[480, 760, 1100]} sizes="(max-width: 860px) 100vw, 45vw" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Propósito ===== -->
+  <section id="proposito" class="seccion">
+    <div class="contenedor proposito">
+      <div>
+        <span class="etiqueta">Propósito</span>
+        <h2>IA con sentido práctico</h2>
+      </div>
+      <div class="prosa">
+        <p>Elogis nace con un propósito concreto: incorporar Inteligencia Artificial de manera práctica en los desafíos reales que enfrentan las empresas en Logística, Cadena de Abastecimiento y Operaciones.</p>
+        <p>No se trata de tecnología por la tecnología. Se trata de entender primero el problema operacional, un proceso que no logra aumentar su producción, decisiones que se toman sin la información suficiente, o un costo que aumenta sin aparente explicación, y luego aplicar la herramienta correcta para resolverlo. A veces esa herramienta es inteligencia artificial. A veces es una mejora de proceso. Siempre es sentido común con rigor técnico.</p>
+        <p>En Elogis trabajamos para generar valor económico tangible: resultados que se miden, se entienden y se sostienen en el tiempo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Quiénes somos ===== -->
+  <section id="quienes-somos" class="seccion seccion--gris">
+    <div class="contenedor">
+      <span class="etiqueta">Quiénes somos</span>
+      <h2>Experiencia y conocimiento</h2>
+      <div class="perfil">
+        <figure class="perfil__foto">
+          <Image src={herman} alt="Herman Gothe, Director de Elogis" widths={[320, 520]} sizes="(max-width: 860px) 60vw, 320px" />
+          <figcaption><strong>Herman Gothe</strong><span>Director</span></figcaption>
+        </figure>
+        <div class="prosa">
+          <p>Elogis es liderada por Herman Gothe, profesional con más de 15 años de experiencia en cargos de Gerencia de Logística y Cadena de Abastecimiento en empresas de primer nivel en Chile y Sudamérica.</p>
+          <p>Esa trayectoria ejecutiva se complementa hoy con formación especializada en Inteligencia Artificial, con diplomados en el MIT y en la University of Texas, lo que permite unir dos mundos que rara vez conversan: el conocimiento profundo de las operaciones con las capacidades reales de la IA.</p>
+          <p>Hemos desarrollado proyectos en sectores portuarios, agrícola-exportador, retail e industrias B2B, siempre con el mismo enfoque: soluciones que las personas dentro de la empresa pueden entender, adoptar y operar.</p>
+        </div>
+      </div>
+
+      <div class="tarjetas">
+        <div class="tarjeta">
+          <h3>Sectores de experiencia</h3>
+          <ul class="sectores">{sectores.map((s) => <li>{s}</li>)}</ul>
+        </div>
+        <div class="tarjeta">
+          <h3>Nuestro enfoque</h3>
+          <p>Soluciones que las personas dentro de la empresa pueden entender, adoptar y operar.</p>
+        </div>
+        <div class="tarjeta">
+          <h3>Equipos a medida</h3>
+          <p>Cuando un proyecto lo requiere, incorporamos especialistas externos en áreas complementarias, armando equipos a la medida de cada desafío.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Notas recientes ===== -->
+  {recientes.length > 0 && (
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="encabezado-notas">
+          <div>
+            <span class="etiqueta">Notas</span>
+            <h2>Ideas, metodologías y tecnología</h2>
+          </div>
+          <a href="/notas/">Ver todas las notas →</a>
+        </div>
+        <div class="tarjetas">{recientes.map((n) => <NotaCard nota={n} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <!-- ===== Contacto ===== -->
+  <section id="contacto" class="seccion contacto">
+    <div class="contenedor contacto__grid">
+      <div>
+        <span class="etiqueta etiqueta--clara">Contacto</span>
+        <h2>¿Tiene un desafío en sus operaciones donde la inteligencia artificial podría hacer la diferencia?</h2>
+        <p class="contacto__lead">Conversemos.</p>
+        <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: var(--navy); color: var(--blanco); overflow: hidden; }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    min-height: min(86vh, 760px);
+  }
+  .hero__texto { padding: clamp(3rem, 8vw, 5rem) 0; }
+  .hero h1 { color: var(--blanco); font-size: clamp(2rem, 4vw, 3rem); }
+  .hero p { font-size: 1.15rem; color: rgba(255, 255, 255, 0.8); max-width: 34em; margin-bottom: 2rem; }
+  .etiqueta--clara { color: #9fb8d6; }
+  .hero__acciones { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .enlace-claro { color: rgba(255, 255, 255, 0.85); text-decoration: none; font-weight: 500; }
+  .enlace-claro:hover { color: var(--blanco); }
+  .hero__imagen { align-self: stretch; position: relative; margin-right: calc(-1 * var(--gutter)); }
+  .hero__imagen img { width: 100%; height: 100%; max-height: 760px; object-fit: cover; }
+
+  .proposito { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(1.5rem, 5vw, 4rem); }
+
+  .perfil { display: grid; grid-template-columns: 320px 1fr; gap: clamp(1.5rem, 5vw, 3.5rem); align-items: start; margin: 1.5rem 0 3rem; }
+  .perfil__foto { margin: 0; }
+  .perfil__foto img { border-radius: 8px; }
+  figcaption { margin-top: 0.8rem; display: flex; flex-direction: column; }
+  figcaption strong { font-family: var(--font-display); color: var(--azul); font-size: 1.15rem; }
+  figcaption span { color: var(--gris); font-size: 0.95rem; }
+
+  .tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .tarjeta { background: var(--blanco); border: 1px solid var(--gris-borde); border-radius: 8px; padding: 1.5rem; }
+  .tarjeta p:last-child { margin-bottom: 0; }
+  .sectores { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .sectores li { background: var(--gris-claro); color: var(--azul); font-weight: 500; font-size: 0.92rem; padding: 0.3rem 0.8rem; border-radius: 100px; }
+
+  .encabezado-notas { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .encabezado-notas h2 { margin-bottom: 0; }
+
+  .contacto { background: var(--navy); color: var(--blanco); }
+  .contacto h2 { color: var(--blanco); }
+  .contacto a { color: #cfe0f3; }
+  .contacto__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .contacto__lead { font-size: 1.3rem; font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .hero__grid, .proposito, .perfil, .contacto__grid { grid-template-columns: 1fr; }
+    .hero__grid { min-height: 0; }
+    .hero__texto { padding-bottom: 0; }
+    .hero__imagen { margin: 0 calc(-1 * var(--gutter)); }
+    .hero__imagen img { max-height: 340px; }
+    .perfil__foto { max-width: 280px; }
+    .tarjetas { grid-template-columns: 1fr; }
+  }
+</style>

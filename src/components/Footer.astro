@@ -1,0 +1,25 @@
+---
+import { SITE } from '../site';
+const year = new Date().getFullYear();
+---
+<footer class="pie">
+  <div class="contenedor pie__fila">
+    <p>© {year} {SITE.legalName}. Todos los derechos reservados.</p>
+    <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+  </div>
+</footer>
+
+<style>
+  .pie { background: var(--navy); color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; }
+  .pie__fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    flex-wrap: wrap;
+    padding-top: 1.6rem;
+    padding-bottom: 1.6rem;
+  }
+  p { margin: 0; }
+  a { color: rgba(255, 255, 255, 0.85); }
+  a:hover { color: var(--blanco); }
+</style>

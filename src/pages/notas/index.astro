@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import NotaCard from '../../components/NotaCard.astro';
+import { notasPublicadas } from '../../utils';
+
+const notas = await notasPublicadas();
+const categorias = [...new Set(notas.map((n) => n.data.categoria))];
+---
+<Base title="Notas" description="Notas de Elogis sobre proyectos, ideas, tecnologías, metodologías de resolución de problemas y noticias relevantes.">
+  <section class="seccion">
+    <div class="contenedor">
+      <span class="etiqueta">Notas</span>
+      <h1>Notas de Elogis</h1>
+      <p class="intro">Apuntes sobre proyectos, ideas, tecnologías, metodologías de resolución de problemas y noticias relevantes para la logística y las operaciones.</p>
+
+      {categorias.length > 1 && (
+        <ul class="filtros" aria-label="Categorías">
+          {categorias.map((c) => <li>{c}</li>)}
+        </ul>
+      )}
+
+      <div class="lista">{notas.map((n) => <NotaCard nota={n} />)}</div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { color: var(--gris); font-size: 1.1rem; max-width: 40em; margin-bottom: 2rem; }
+  .filtros { list-style: none; padding: 0; display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0 0 1.5rem; }
+  .filtros li { background: var(--gris-claro); color: var(--azul); font-size: 0.9rem; padding: 0.3rem 0.8rem; border-radius: 100px; }
+  .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+</style>
